@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="topbar">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome to Parking Management System</p>
+    </div>
+        <span class="admin-label">Administrator</span>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <p>Total Customers</p>
+        <h2>{{ stats.customers }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Total Vehicles</p>
+        <h2>{{ stats.vehicles }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Total Slots</p>
+        <h2>{{ stats.slots }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Available Slots</p>
+        <h2>{{ stats.available_slots }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Active Parking</p>
+        <h2>{{ stats.active_parking }}</h2>
+    </div>
+    <div class="stat-card">
+        <p>Total Revenue</p>
+        <h2>₹{{ stats.revenue }}</h2>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Recent Parking Records</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Parking ID</th>
+                <th>Vehicle</th>
+                <th>Slot</th>
+                <th>Entry Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for record in recent_records %}
+            <tr>
+                <td>{{ record.parking_id }}</td>
+                <td>{{ record.vehicle_number }}</td>
+                <td>{{ record.slot_number }}</td>
+                <td>{{ record.entry_time }}</td>
+                <td>{{ record.parking_status }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">No parking records found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

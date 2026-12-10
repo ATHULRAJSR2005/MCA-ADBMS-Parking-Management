@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Parking Slots{% endblock %}
+
+{% block content %}
+<h1>Parking Slot Management</h1>
+<p class="page-description">View and manage parking spaces.</p>
+
+<div class="panel">
+    <h2>Add Parking Slot</h2>
+    <form method="POST" class="form-grid">
+        <input name="slot_number" placeholder="Slot number (e.g. A05)" required>
+
+        <select name="vehicle_type" required>
+            <option value="">Vehicle type</option>
+            <option>Car</option>
+            <option>Bike</option>
+            <option>SUV</option>
+            <option>Van</option>
+        </select>
+
+        <input name="location" placeholder="Location" required>
+        <button type="submit">Add Slot</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>All Parking Slots</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Slot Number</th><th>Vehicle Type</th>
+                <th>Location</th><th>Status</th><th>Update Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for s in slots %}
+            <tr>
+                <td>{{ s.slot_id }}</td>
+                <td>{{ s.slot_number }}</td>
+                <td>{{ s.vehicle_type }}</td>
+                <td>{{ s.location }}</td>
+                <td><span class="status">{{ s.status }}</span></td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('update_slot', slot_id=s.slot_id) }}">
+                        <select name="status">
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">No parking slots found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

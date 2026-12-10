@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Parking Records{% endblock %}
+
+{% block content %}
+<h1>Parking Management</h1>
+<p class="page-description">Check vehicles in and manage parking sessions.</p>
+
+<div class="panel">
+    <h2>Vehicle Check-in</h2>
+    <form method="POST" class="form-grid">
+        <select name="vehicle_id" required>
+            <option value="">Select vehicle</option>
+            {% for v in vehicles %}
+                <option value="{{ v.vehicle_id }}">
+                    {{ v.vehicle_number }} - {{ v.vehicle_type }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="slot_id" required>
+            <option value="">Select available slot</option>
+            {% for s in slots %}
+                <option value="{{ s.slot_id }}">
+                    {{ s.slot_number }} - {{ s.vehicle_type }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Check In Vehicle</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Parking History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Vehicle</th><th>Slot</th>
+                <th>Entry</th><th>Exit</th><th>Duration</th>
+                <th>Status</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in records %}
+            <tr>
+                <td>{{ p.parking_id }}</td>
+                <td>{{ p.vehicle_number }}</td>
+                <td>{{ p.slot_number }}</td>
+                <td>{{ p.entry_time }}</td>
+                <td>{{ p.exit_time or '-' }}</td>
+                <td>{{ p.duration_hours or '-' }}</td>
+                <td>{{ p.parking_status }}</td>
+                <td>
+                    {% if p.parking_status == 'Active' %}
+                    <form method="POST"
+                          action="{{ url_for('checkout', parking_id=p.parking_id) }}"
+                          onsubmit="return confirm('Check out this vehicle?')">
+                        <button type="submit">Check Out</button>
+                    </form>
+                    {% else %}
+                        Completed
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8">No parking records found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

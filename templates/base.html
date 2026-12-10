@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Parking Management System{% endblock %}</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('admin_id') %}
+<div class="sidebar">
+    <h2>ParkEase</h2>
+    <p class="sidebar-subtitle">Management System</p>
+
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('customers') }}">Customers</a>
+    <a href="{{ url_for('vehicles') }}">Vehicles</a>
+    <a href="{{ url_for('slots') }}">Parking Slots</a>
+    <a href="{{ url_for('parking') }}">Parking Records</a>
+    <a href="{{ url_for('payments') }}">Payments</a>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+</div>
+{% endif %}
+
+<main class="{% if session.get('admin_id') %}main-content{% else %}login-main{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

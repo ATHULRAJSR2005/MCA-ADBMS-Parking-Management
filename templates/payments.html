@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+
+{% block content %}
+<h1>Payment Management</h1>
+<p class="page-description">Record and view parking payments.</p>
+
+<div class="panel">
+    <h2>Add Payment</h2>
+    <form method="POST" class="form-grid">
+        <select name="parking_id" required>
+            <option value="">Select completed parking record</option>
+            {% for p in completed_records %}
+                <option value="{{ p.parking_id }}">
+                    Parking #{{ p.parking_id }} - {{ p.vehicle_number }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="amount" min="0.01"
+               step="0.01" placeholder="Amount (₹)" required>
+
+        <select name="payment_method" required>
+            <option value="">Payment method</option>
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Card</option>
+        </select>
+
+        <select name="payment_status" required>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <button type="submit">Add Payment</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Payment History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Payment ID</th><th>Parking ID</th>
+                <th>Amount</th><th>Method</th>
+                <th>Date</th><th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in payments %}
+            <tr>
+                <td>{{ p.payment_id }}</td>
+                <td>{{ p.parking_id }}</td>
+                <td>₹{{ p.amount }}</td>
+                <td>{{ p.payment_method }}</td>
+                <td>{{ p.payment_date }}</td>
+                <td>{{ p.payment_status }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">No payments found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
